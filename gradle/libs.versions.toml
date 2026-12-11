@@ -84,3 +84,10 @@ rustls-webpki-kotlin-ring-featureTest = [
 rustls-webpki-kotlin-std-featureTest = [
   "rust-lang-kotlin",
 ]
+rustls-webpki-kotlin-ring-or-aws-lc-rs-featureTest = [
+  "base64-kotlin",
+  "rcgen-kotlin",
+  "rust-lang-kotlin",
+  "rustls-pki-types-kotlin",
+  "serde-json-kotlin",
+]
