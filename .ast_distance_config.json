@@ -1,0 +1,23 @@
+{
+  "type": "port",
+  "name": "rustls-webpki-kotlin",
+  "source": {
+    "path": "tmp/rustls-webpki-0.103.17/src",
+    "lang": "rust"
+  },
+  "target": {
+    "path": "src/common/commonMain/kotlin/io/github/kotlinmania/rustlswebpki",
+    "lang": "kotlin"
+  },
+  "checks": {
+    "deep": true,
+    "missing": true,
+    "todos": true,
+    "lint": true
+  },
+  "reexport_modules": [
+    "lib",
+    "lib.rs",
+    "rustls-webpki/src/lib.rs"
+  ]
+}

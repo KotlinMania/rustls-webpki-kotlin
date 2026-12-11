@@ -1,0 +1,7 @@
+rustls-webpki-kotlin
+
+This Kotlin Multiplatform port takes the upstream Rust crate files from:
+  https://github.com/rustls/webpki
+
+Upstream files mirrored here:
+  LICENSE - copied unchanged from the upstream rustls-webpki 0.103.17 crate.
