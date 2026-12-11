@@ -2,7 +2,7 @@
 package io.github.kotlinmania.rustlswebpki.certwithoutextensions
 
 import io.github.kotlinmania.rustlspkitypes.CertificateDer
-import io.github.kotlinmania.webpki.EndEntityCert
+import io.github.kotlinmania.rustlswebpki.endentity.EndEntityCert
 import kotlin.io.encoding.Base64
 
 public class CertWithoutExtensionsTests {
