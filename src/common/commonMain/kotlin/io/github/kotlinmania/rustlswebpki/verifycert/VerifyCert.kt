@@ -6,7 +6,7 @@ import io.github.kotlinmania.rustlang.alloc.vec.Vec
 import io.github.kotlinmania.rustlang.alloc.vec.new
 import io.github.kotlinmania.rustlang.core.convert.AsRef
 import io.github.kotlinmania.rustlang.core.convert.num.from
-import io.github.kotlinmania.rustlang.core.fmt.builders.debugStructNew
+import io.github.kotlinmania.rustlang.core.fmt.DebugStruct
 import io.github.kotlinmania.rustlang.core.mem.FieldSpec
 import io.github.kotlinmania.rustlang.core.mem.PrimitiveLayouts
 import io.github.kotlinmania.rustlang.core.mem.ReprKind
@@ -511,7 +511,7 @@ public open class RequiredEkuNotFoundContext internal constructor(
     }
 
     public open fun fmt(f: StringBuilder): Result<Unit, io.github.kotlinmania.rustlang.core.fmt.Error> {
-        val builder = debugStructNew(f, "RequiredEkuNotFoundContext")
+        val builder = DebugStruct(f, "RequiredEkuNotFoundContext")
         builder.field("required", when (val matchVal = this.required.inner) {
             is ExtendedKeyUsage.Required -> {
                 val (inner) = matchVal
