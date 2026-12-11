@@ -67,6 +67,7 @@ rustls-webpki-kotlin-aws-lc-rs-featureMain = [
 ]
 rustls-webpki-kotlin-aws-lc-rs-featureTest = [
   "rust-lang-kotlin",
+  "rustls-pki-types-kotlin",
 ]
 rustls-webpki-kotlin-alloc-featureTest = [
   "rust-lang-kotlin",
