@@ -58,7 +58,7 @@ public open class AwsLcRsAlgorithm(
             // 0x03 (see 2.3.3 in [SEC1]).  The public key MUST be rejected if
             // any other value is included in the first octet."
             // -- <https://datatracker.ietf.org/doc/html/rfc5480#section-2.2>
-            when (publicKey.first()) {
+            when (publicKey.firstOrNull()) {
                 0x04u.toUByte() -> {}
                 0x02u.toUByte() -> {}
                 0x03u.toUByte() -> {}
