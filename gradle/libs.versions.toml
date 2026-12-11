@@ -17,7 +17,7 @@ base64 = "0.1.4"
 btree = "0.2.5"
 ring = "0.1.1"
 rustlsPkiTypes = "0.2.1"
-rcgen = "0.1.1"
+rcgen = "0.1.0"
 serdeJson = "0.2.1"
 
 [plugins]
