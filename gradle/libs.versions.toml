@@ -13,6 +13,11 @@ kotlinxBenchmark = "0.5.0"
 androidxTestRunner = "1.7.0"
 
 rustLang = "0.3.5"
+base64 = "0.1.4"
+btree = "0.2.5"
+ring = "0.1.1"
+rustlsPkiTypes = "0.2.1"
+rcgen = "0.1.1"
 
 [plugins]
 android-kotlin-multiplatform-library = { id = "com.android.kotlin.multiplatform.library", version.ref = "androidKmp" }
@@ -35,12 +40,43 @@ kotlinx-benchmark-runtime = { module = "org.jetbrains.kotlinx:kotlinx-benchmark-
 androidx-test-runner = { module = "androidx.test:runner", version.ref = "androidxTestRunner" }
 
 rust-lang-kotlin = { module = "io.github.kotlinmania:rust-lang-kotlin", version.ref = "rustLang" }
+base64-kotlin = { module = "io.github.kotlinmania:base64-kotlin", version.ref = "base64" }
+btree-kotlin = { module = "io.github.kotlinmania:btree-kotlin", version.ref = "btree" }
+ring-kotlin = { module = "io.github.kotlinmania:ring-kotlin", version.ref = "ring" }
+rustls-pki-types-kotlin = { module = "io.github.kotlinmania:rustls-pki-types-kotlin", version.ref = "rustlsPkiTypes" }
+rcgen-kotlin = { module = "io.github.kotlinmania:rcgen-kotlin", version.ref = "rcgen" }
 
 [bundles]
 rustls-webpki-commonMain = [
   "kotlinx-coroutines-core",
   "collections-immutable",
+  "base64-kotlin",
+  "btree-kotlin",
+  "ring-kotlin",
+  "rust-lang-kotlin",
+  "rustls-pki-types-kotlin",
 ]
 rust-lang-commonMain = [
+  "rust-lang-kotlin",
+]
+rustls-webpki-kotlin-aws-lc-rs-featureMain = [
+  "rust-lang-kotlin",
+  "rustls-pki-types-kotlin",
+]
+rustls-webpki-kotlin-aws-lc-rs-featureTest = [
+  "rust-lang-kotlin",
+]
+rustls-webpki-kotlin-alloc-featureTest = [
+  "rust-lang-kotlin",
+]
+rustls-webpki-kotlin-ring-featureMain = [
+  "ring-kotlin",
+  "rust-lang-kotlin",
+  "rustls-pki-types-kotlin",
+]
+rustls-webpki-kotlin-ring-featureTest = [
+  "rust-lang-kotlin",
+]
+rustls-webpki-kotlin-std-featureTest = [
   "rust-lang-kotlin",
 ]
