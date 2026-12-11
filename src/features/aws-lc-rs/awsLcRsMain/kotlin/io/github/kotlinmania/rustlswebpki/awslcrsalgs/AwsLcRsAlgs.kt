@@ -1,25 +1,7 @@
 // port-lint: source aws_lc_rs_algs.rs
 package io.github.kotlinmania.rustlswebpki.awslcrsalgs
 
-import io.github.kotlinmania.awslcrs.signature
-import io.github.kotlinmania.awslcrs.signature.ECDSA_P256_SHA256_ASN1
-import io.github.kotlinmania.awslcrs.signature.ECDSA_P256_SHA384_ASN1
-import io.github.kotlinmania.awslcrs.signature.ECDSA_P256_SHA512_ASN1
-import io.github.kotlinmania.awslcrs.signature.ECDSA_P384_SHA256_ASN1
-import io.github.kotlinmania.awslcrs.signature.ECDSA_P384_SHA384_ASN1
-import io.github.kotlinmania.awslcrs.signature.ECDSA_P384_SHA512_ASN1
-import io.github.kotlinmania.awslcrs.signature.ECDSA_P521_SHA256_ASN1
-import io.github.kotlinmania.awslcrs.signature.ECDSA_P521_SHA384_ASN1
-import io.github.kotlinmania.awslcrs.signature.ECDSA_P521_SHA512_ASN1
-import io.github.kotlinmania.awslcrs.signature.RSA_PKCS1_2048_8192_SHA256
-import io.github.kotlinmania.awslcrs.signature.RSA_PKCS1_2048_8192_SHA384
-import io.github.kotlinmania.awslcrs.signature.RSA_PKCS1_2048_8192_SHA512
-import io.github.kotlinmania.awslcrs.signature.RSA_PKCS1_3072_8192_SHA384
-import io.github.kotlinmania.awslcrs.signature.RSA_PSS_2048_8192_SHA256
-import io.github.kotlinmania.awslcrs.signature.RSA_PSS_2048_8192_SHA384
-import io.github.kotlinmania.awslcrs.signature.RSA_PSS_2048_8192_SHA512
-import io.github.kotlinmania.awslcrs.signature.UnparsedPublicKey
-import io.github.kotlinmania.awslcrs.signature.VerificationAlgorithm
+import io.github.kotlinmania.awslcrs.Signature
 import io.github.kotlinmania.awslcrs.tryFipsMode
 import io.github.kotlinmania.rustlang.core.result.Result
 import io.github.kotlinmania.rustlspkitypes.InvalidSignature
@@ -85,7 +67,7 @@ public open class AwsLcRsAlgorithm(
                 }
             }
         }
-        return UnparsedPublicKey.new(this.verificationAlg, publicKey).verify(message, signature).mapErr({ InvalidSignature })
+        return Signature.UnparsedPublicKey.new(this.verificationAlg, publicKey).verify(message, signature).mapErr({ InvalidSignature })
     }
 
     public override fun fips(): Boolean = tryFipsMode().isOk()
@@ -96,77 +78,77 @@ public open class AwsLcRsAlgorithm(
 /**
  * ML-DSA signatures using the [4, 4] matrix (security strength category 2).
  */
-public val ML_DSA_44: SignatureVerificationAlgorithm = AwsLcRsAlgorithm(publicKeyAlgId = ML_DSA_44, signatureAlgId = ML_DSA_44, verificationAlg = io.github.kotlinmania.awslcrs.signature.ML_DSA_44)
+public val ML_DSA_44: SignatureVerificationAlgorithm = AwsLcRsAlgorithm(publicKeyAlgId = ML_DSA_44, signatureAlgId = ML_DSA_44, verificationAlg = Signature.ML_DSA_44)
 
 /**
  * ML-DSA signatures using the [6, 5] matrix (security strength category 3).
  */
-public val ML_DSA_65: SignatureVerificationAlgorithm = AwsLcRsAlgorithm(publicKeyAlgId = ML_DSA_65, signatureAlgId = ML_DSA_65, verificationAlg = io.github.kotlinmania.awslcrs.signature.ML_DSA_65)
+public val ML_DSA_65: SignatureVerificationAlgorithm = AwsLcRsAlgorithm(publicKeyAlgId = ML_DSA_65, signatureAlgId = ML_DSA_65, verificationAlg = Signature.ML_DSA_65)
 
 /**
  * ML-DSA signatures using the [8. 7] matrix (security strength category 5).
  */
-public val ML_DSA_87: SignatureVerificationAlgorithm = AwsLcRsAlgorithm(publicKeyAlgId = ML_DSA_87, signatureAlgId = ML_DSA_87, verificationAlg = io.github.kotlinmania.awslcrs.signature.ML_DSA_87)
+public val ML_DSA_87: SignatureVerificationAlgorithm = AwsLcRsAlgorithm(publicKeyAlgId = ML_DSA_87, signatureAlgId = ML_DSA_87, verificationAlg = Signature.ML_DSA_87)
 
 /**
  * ECDSA signatures using the P-256 curve and SHA-256.
  */
-public val ECDSA_P256_SHA256: SignatureVerificationAlgorithm = AwsLcRsAlgorithm(publicKeyAlgId = ECDSA_P256, signatureAlgId = ECDSA_SHA256, verificationAlg = ECDSA_P256_SHA256_ASN1)
+public val ECDSA_P256_SHA256: SignatureVerificationAlgorithm = AwsLcRsAlgorithm(publicKeyAlgId = ECDSA_P256, signatureAlgId = ECDSA_SHA256, verificationAlg = Signature.ECDSA_P256_SHA256_ASN1)
 
 /**
  * ECDSA signatures using the P-256 curve and SHA-384. Deprecated.
  */
-public val ECDSA_P256_SHA384: SignatureVerificationAlgorithm = AwsLcRsAlgorithm(publicKeyAlgId = ECDSA_P256, signatureAlgId = ECDSA_SHA384, verificationAlg = ECDSA_P256_SHA384_ASN1)
+public val ECDSA_P256_SHA384: SignatureVerificationAlgorithm = AwsLcRsAlgorithm(publicKeyAlgId = ECDSA_P256, signatureAlgId = ECDSA_SHA384, verificationAlg = Signature.ECDSA_P256_SHA384_ASN1)
 
 /**
  * ECDSA signatures using the P-256 curve and SHA-512. Deprecated.
  */
-public val ECDSA_P256_SHA512: SignatureVerificationAlgorithm = AwsLcRsAlgorithm(publicKeyAlgId = ECDSA_P256, signatureAlgId = ECDSA_SHA512, verificationAlg = ECDSA_P256_SHA512_ASN1)
+public val ECDSA_P256_SHA512: SignatureVerificationAlgorithm = AwsLcRsAlgorithm(publicKeyAlgId = ECDSA_P256, signatureAlgId = ECDSA_SHA512, verificationAlg = Signature.ECDSA_P256_SHA512_ASN1)
 
 /**
  * ECDSA signatures using the P-384 curve and SHA-256. Deprecated.
  */
-public val ECDSA_P384_SHA256: SignatureVerificationAlgorithm = AwsLcRsAlgorithm(publicKeyAlgId = ECDSA_P384, signatureAlgId = ECDSA_SHA256, verificationAlg = ECDSA_P384_SHA256_ASN1)
+public val ECDSA_P384_SHA256: SignatureVerificationAlgorithm = AwsLcRsAlgorithm(publicKeyAlgId = ECDSA_P384, signatureAlgId = ECDSA_SHA256, verificationAlg = Signature.ECDSA_P384_SHA256_ASN1)
 
 /**
  * ECDSA signatures using the P-384 curve and SHA-384.
  */
-public val ECDSA_P384_SHA384: SignatureVerificationAlgorithm = AwsLcRsAlgorithm(publicKeyAlgId = ECDSA_P384, signatureAlgId = ECDSA_SHA384, verificationAlg = ECDSA_P384_SHA384_ASN1)
+public val ECDSA_P384_SHA384: SignatureVerificationAlgorithm = AwsLcRsAlgorithm(publicKeyAlgId = ECDSA_P384, signatureAlgId = ECDSA_SHA384, verificationAlg = Signature.ECDSA_P384_SHA384_ASN1)
 
 /**
  * ECDSA signatures using the P-384 curve and SHA-512. Deprecated.
  */
-public val ECDSA_P384_SHA512: SignatureVerificationAlgorithm = AwsLcRsAlgorithm(publicKeyAlgId = ECDSA_P384, signatureAlgId = ECDSA_SHA512, verificationAlg = ECDSA_P384_SHA512_ASN1)
+public val ECDSA_P384_SHA512: SignatureVerificationAlgorithm = AwsLcRsAlgorithm(publicKeyAlgId = ECDSA_P384, signatureAlgId = ECDSA_SHA512, verificationAlg = Signature.ECDSA_P384_SHA512_ASN1)
 
 /**
  * ECDSA signatures using the P-521 curve and SHA-256.
  */
-public val ECDSA_P521_SHA256: SignatureVerificationAlgorithm = AwsLcRsAlgorithm(publicKeyAlgId = ECDSA_P521, signatureAlgId = ECDSA_SHA256, verificationAlg = ECDSA_P521_SHA256_ASN1)
+public val ECDSA_P521_SHA256: SignatureVerificationAlgorithm = AwsLcRsAlgorithm(publicKeyAlgId = ECDSA_P521, signatureAlgId = ECDSA_SHA256, verificationAlg = Signature.ECDSA_P521_SHA256_ASN1)
 
 /**
  * ECDSA signatures using the P-521 curve and SHA-384.
  */
-public val ECDSA_P521_SHA384: SignatureVerificationAlgorithm = AwsLcRsAlgorithm(publicKeyAlgId = ECDSA_P521, signatureAlgId = ECDSA_SHA384, verificationAlg = ECDSA_P521_SHA384_ASN1)
+public val ECDSA_P521_SHA384: SignatureVerificationAlgorithm = AwsLcRsAlgorithm(publicKeyAlgId = ECDSA_P521, signatureAlgId = ECDSA_SHA384, verificationAlg = Signature.ECDSA_P521_SHA384_ASN1)
 
 /**
  * ECDSA signatures using the P-521 curve and SHA-512.
  */
-public val ECDSA_P521_SHA512: SignatureVerificationAlgorithm = AwsLcRsAlgorithm(publicKeyAlgId = ECDSA_P521, signatureAlgId = ECDSA_SHA512, verificationAlg = ECDSA_P521_SHA512_ASN1)
+public val ECDSA_P521_SHA512: SignatureVerificationAlgorithm = AwsLcRsAlgorithm(publicKeyAlgId = ECDSA_P521, signatureAlgId = ECDSA_SHA512, verificationAlg = Signature.ECDSA_P521_SHA512_ASN1)
 
 /**
  * RSA PKCS#1 1.5 signatures using SHA-256 for keys of 2048-8192 bits.
  */
-public val RSA_PKCS1_2048_8192_SHA256: SignatureVerificationAlgorithm = AwsLcRsAlgorithm(publicKeyAlgId = RSA_ENCRYPTION, signatureAlgId = RSA_PKCS1_SHA256, verificationAlg = RSA_PKCS1_2048_8192_SHA256)
+public val RSA_PKCS1_2048_8192_SHA256: SignatureVerificationAlgorithm = AwsLcRsAlgorithm(publicKeyAlgId = RSA_ENCRYPTION, signatureAlgId = RSA_PKCS1_SHA256, verificationAlg = Signature.RSA_PKCS1_2048_8192_SHA256)
 
 /**
  * RSA PKCS#1 1.5 signatures using SHA-384 for keys of 2048-8192 bits.
  */
-public val RSA_PKCS1_2048_8192_SHA384: SignatureVerificationAlgorithm = AwsLcRsAlgorithm(publicKeyAlgId = RSA_ENCRYPTION, signatureAlgId = RSA_PKCS1_SHA384, verificationAlg = RSA_PKCS1_2048_8192_SHA384)
+public val RSA_PKCS1_2048_8192_SHA384: SignatureVerificationAlgorithm = AwsLcRsAlgorithm(publicKeyAlgId = RSA_ENCRYPTION, signatureAlgId = RSA_PKCS1_SHA384, verificationAlg = Signature.RSA_PKCS1_2048_8192_SHA384)
 
 /**
  * RSA PKCS#1 1.5 signatures using SHA-512 for keys of 2048-8192 bits.
  */
-public val RSA_PKCS1_2048_8192_SHA512: SignatureVerificationAlgorithm = AwsLcRsAlgorithm(publicKeyAlgId = RSA_ENCRYPTION, signatureAlgId = RSA_PKCS1_SHA512, verificationAlg = RSA_PKCS1_2048_8192_SHA512)
+public val RSA_PKCS1_2048_8192_SHA512: SignatureVerificationAlgorithm = AwsLcRsAlgorithm(publicKeyAlgId = RSA_ENCRYPTION, signatureAlgId = RSA_PKCS1_SHA512, verificationAlg = Signature.RSA_PKCS1_2048_8192_SHA512)
 
 /**
  * RSA PKCS#1 1.5 signatures using SHA-256 for keys of 2048-8192 bits,
@@ -181,7 +163,7 @@ public val RSA_PKCS1_2048_8192_SHA512: SignatureVerificationAlgorithm = AwsLcRsA
  * This algorithm covers the absent case, [RsaPkcs120488192Sha256] covers
  * the present case.
  */
-public val RSA_PKCS1_2048_8192_SHA256_ABSENT_PARAMS: SignatureVerificationAlgorithm = AwsLcRsAlgorithm(publicKeyAlgId = RSA_ENCRYPTION, signatureAlgId = AlgorithmIdentifier.fromSlice(Base64.decode("BgkqhkiG9w0BAQs=").map { it.toUByte() }), verificationAlg = RSA_PKCS1_2048_8192_SHA256)
+public val RSA_PKCS1_2048_8192_SHA256_ABSENT_PARAMS: SignatureVerificationAlgorithm = AwsLcRsAlgorithm(publicKeyAlgId = RSA_ENCRYPTION, signatureAlgId = AlgorithmIdentifier.fromSlice(Base64.decode("BgkqhkiG9w0BAQs=").map { it.toUByte() }), verificationAlg = Signature.RSA_PKCS1_2048_8192_SHA256)
 
 /**
  * RSA PKCS#1 1.5 signatures using SHA-384 for keys of 2048-8192 bits,
@@ -196,7 +178,7 @@ public val RSA_PKCS1_2048_8192_SHA256_ABSENT_PARAMS: SignatureVerificationAlgori
  * This algorithm covers the absent case, [RsaPkcs120488192Sha384] covers
  * the present case.
  */
-public val RSA_PKCS1_2048_8192_SHA384_ABSENT_PARAMS: SignatureVerificationAlgorithm = AwsLcRsAlgorithm(publicKeyAlgId = RSA_ENCRYPTION, signatureAlgId = AlgorithmIdentifier.fromSlice(Base64.decode("BgkqhkiG9w0BAQw=").map { it.toUByte() }), verificationAlg = RSA_PKCS1_2048_8192_SHA384)
+public val RSA_PKCS1_2048_8192_SHA384_ABSENT_PARAMS: SignatureVerificationAlgorithm = AwsLcRsAlgorithm(publicKeyAlgId = RSA_ENCRYPTION, signatureAlgId = AlgorithmIdentifier.fromSlice(Base64.decode("BgkqhkiG9w0BAQw=").map { it.toUByte() }), verificationAlg = Signature.RSA_PKCS1_2048_8192_SHA384)
 
 /**
  * RSA PKCS#1 1.5 signatures using SHA-512 for keys of 2048-8192 bits,
@@ -211,12 +193,12 @@ public val RSA_PKCS1_2048_8192_SHA384_ABSENT_PARAMS: SignatureVerificationAlgori
  * This algorithm covers the absent case, [RsaPkcs120488192Sha512] covers
  * the present case.
  */
-public val RSA_PKCS1_2048_8192_SHA512_ABSENT_PARAMS: SignatureVerificationAlgorithm = AwsLcRsAlgorithm(publicKeyAlgId = RSA_ENCRYPTION, signatureAlgId = AlgorithmIdentifier.fromSlice(Base64.decode("BgkqhkiG9w0BAQ0=").map { it.toUByte() }), verificationAlg = RSA_PKCS1_2048_8192_SHA512)
+public val RSA_PKCS1_2048_8192_SHA512_ABSENT_PARAMS: SignatureVerificationAlgorithm = AwsLcRsAlgorithm(publicKeyAlgId = RSA_ENCRYPTION, signatureAlgId = AlgorithmIdentifier.fromSlice(Base64.decode("BgkqhkiG9w0BAQ0=").map { it.toUByte() }), verificationAlg = Signature.RSA_PKCS1_2048_8192_SHA512)
 
 /**
  * RSA PKCS#1 1.5 signatures using SHA-384 for keys of 3072-8192 bits.
  */
-public val RSA_PKCS1_3072_8192_SHA384: SignatureVerificationAlgorithm = AwsLcRsAlgorithm(publicKeyAlgId = RSA_ENCRYPTION, signatureAlgId = RSA_PKCS1_SHA384, verificationAlg = RSA_PKCS1_3072_8192_SHA384)
+public val RSA_PKCS1_3072_8192_SHA384: SignatureVerificationAlgorithm = AwsLcRsAlgorithm(publicKeyAlgId = RSA_ENCRYPTION, signatureAlgId = RSA_PKCS1_SHA384, verificationAlg = Signature.RSA_PKCS1_3072_8192_SHA384)
 
 /**
  * RSA PSS signatures using SHA-256 for keys of 2048-8192 bits and of
@@ -224,7 +206,7 @@ public val RSA_PKCS1_3072_8192_SHA384: SignatureVerificationAlgorithm = AwsLcRsA
  *
  * [RFC 4055 Section 1.2]: https://tools.ietf.org/html/rfc4055#section-1.2
  */
-public val RSA_PSS_2048_8192_SHA256_LEGACY_KEY: SignatureVerificationAlgorithm = AwsLcRsAlgorithm(publicKeyAlgId = RSA_ENCRYPTION, signatureAlgId = RSA_PSS_SHA256, verificationAlg = RSA_PSS_2048_8192_SHA256)
+public val RSA_PSS_2048_8192_SHA256_LEGACY_KEY: SignatureVerificationAlgorithm = AwsLcRsAlgorithm(publicKeyAlgId = RSA_ENCRYPTION, signatureAlgId = RSA_PSS_SHA256, verificationAlg = Signature.RSA_PSS_2048_8192_SHA256)
 
 /**
  * RSA PSS signatures using SHA-384 for keys of 2048-8192 bits and of
@@ -232,7 +214,7 @@ public val RSA_PSS_2048_8192_SHA256_LEGACY_KEY: SignatureVerificationAlgorithm =
  *
  * [RFC 4055 Section 1.2]: https://tools.ietf.org/html/rfc4055#section-1.2
  */
-public val RSA_PSS_2048_8192_SHA384_LEGACY_KEY: SignatureVerificationAlgorithm = AwsLcRsAlgorithm(publicKeyAlgId = RSA_ENCRYPTION, signatureAlgId = RSA_PSS_SHA384, verificationAlg = RSA_PSS_2048_8192_SHA384)
+public val RSA_PSS_2048_8192_SHA384_LEGACY_KEY: SignatureVerificationAlgorithm = AwsLcRsAlgorithm(publicKeyAlgId = RSA_ENCRYPTION, signatureAlgId = RSA_PSS_SHA384, verificationAlg = Signature.RSA_PSS_2048_8192_SHA384)
 
 /**
  * RSA PSS signatures using SHA-512 for keys of 2048-8192 bits and of
@@ -240,9 +222,9 @@ public val RSA_PSS_2048_8192_SHA384_LEGACY_KEY: SignatureVerificationAlgorithm =
  *
  * [RFC 4055 Section 1.2]: https://tools.ietf.org/html/rfc4055#section-1.2
  */
-public val RSA_PSS_2048_8192_SHA512_LEGACY_KEY: SignatureVerificationAlgorithm = AwsLcRsAlgorithm(publicKeyAlgId = RSA_ENCRYPTION, signatureAlgId = RSA_PSS_SHA512, verificationAlg = RSA_PSS_2048_8192_SHA512)
+public val RSA_PSS_2048_8192_SHA512_LEGACY_KEY: SignatureVerificationAlgorithm = AwsLcRsAlgorithm(publicKeyAlgId = RSA_ENCRYPTION, signatureAlgId = RSA_PSS_SHA512, verificationAlg = Signature.RSA_PSS_2048_8192_SHA512)
 
 /**
  * ED25519 signatures according to RFC 8410
  */
-public val ED25519: SignatureVerificationAlgorithm = AwsLcRsAlgorithm(publicKeyAlgId = ED25519, signatureAlgId = ED25519, verificationAlg = io.github.kotlinmania.awslcrs.signature.ED25519)
+public val ED25519: SignatureVerificationAlgorithm = AwsLcRsAlgorithm(publicKeyAlgId = ED25519, signatureAlgId = ED25519, verificationAlg = Signature.ED25519)

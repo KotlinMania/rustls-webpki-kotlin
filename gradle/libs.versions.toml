@@ -18,6 +18,7 @@ btree = "0.2.5"
 ring = "0.1.1"
 rustlsPkiTypes = "0.2.1"
 rcgen = "0.1.1"
+serdeJson = "0.2.1"
 
 [plugins]
 android-kotlin-multiplatform-library = { id = "com.android.kotlin.multiplatform.library", version.ref = "androidKmp" }
@@ -45,6 +46,7 @@ btree-kotlin = { module = "io.github.kotlinmania:btree-kotlin", version.ref = "b
 ring-kotlin = { module = "io.github.kotlinmania:ring-kotlin", version.ref = "ring" }
 rustls-pki-types-kotlin = { module = "io.github.kotlinmania:rustls-pki-types-kotlin", version.ref = "rustlsPkiTypes" }
 rcgen-kotlin = { module = "io.github.kotlinmania:rcgen-kotlin", version.ref = "rcgen" }
+serde-json-kotlin = { module = "io.github.kotlinmania:serde-json-kotlin", version.ref = "serdeJson" }
 
 [bundles]
 rustls-webpki-commonMain = [
@@ -68,6 +70,8 @@ rustls-webpki-kotlin-aws-lc-rs-featureTest = [
 ]
 rustls-webpki-kotlin-alloc-featureTest = [
   "rust-lang-kotlin",
+  "rcgen-kotlin",
+  "rustls-pki-types-kotlin",
 ]
 rustls-webpki-kotlin-ring-featureMain = [
   "ring-kotlin",
